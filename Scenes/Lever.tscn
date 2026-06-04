@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://m7bjr8rqy2l5"]
+
+[ext_resource type="Script" uid="uid://bf24iahybmvgd" path="res://Scripts/lever.gd" id="1_0so5j"]
+[ext_resource type="PackedScene" uid="uid://sjjvrftnru27" path="res://Assets/Props/GLB format/lever-single.glb" id="1_4x58u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0so5j"]
+size = Vector3(0.4878235, 0.43010712, 0.5184326)
+
+[node name="Lever" type="Node3D" unique_id=1043419281]
+script = ExtResource("1_0so5j")
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1650634889]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1022265404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0032806396, 0.3249321, 0.0014038086)
+shape = SubResource("BoxShape3D_0so5j")
+debug_color = Color(0.8964737, 0.29010797, 0.3436376, 0.41960785)
+
+[node name="Visual" type="Node3D" parent="." unique_id=243318332]
+
+[node name="lever-single2" parent="Visual" unique_id=1448252476 instance=ExtResource("1_4x58u")]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1282519961]

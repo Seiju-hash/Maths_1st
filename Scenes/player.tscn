@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bdkbxh8jlo1h6"]
+
+[ext_resource type="PackedScene" uid="uid://dsx5i554c2hk2" path="res://Assets/Characters/Rogue_Hooded.glb" id="2_kyqiw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kyqiw"]
+height = 2.1641603
+
+[node name="Player" type="CharacterBody3D" unique_id=1037470348]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1014565619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05708015, 0)
+shape = SubResource("CapsuleShape3D_kyqiw")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=42686109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, -5)
+
+[node name="Visual" type="Node3D" parent="." unique_id=1459849449]
+
+[node name="Rogue_Hooded" parent="Visual" unique_id=1599149232 instance=ExtResource("2_kyqiw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0891745, 0)

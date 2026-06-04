@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://dh7cpi05vlpdk"]
+
+[ext_resource type="PackedScene" uid="uid://v0tkbe4um2ku" path="res://Scenes/leds.tscn" id="2_tegi1"]
+[ext_resource type="PackedScene" uid="uid://culocv68dpfry" path="res://Scenes/puzzle_door.tscn" id="4_g8jbm"]
+[ext_resource type="PackedScene" uid="uid://m7bjr8rqy2l5" path="res://Scenes/Lever.tscn" id="5_4336v"]
+[ext_resource type="Script" uid="uid://ds6twhdp3dq85" path="res://Scripts/player.gd" id="6_k6gul"]
+[ext_resource type="PackedScene" uid="uid://dsx5i554c2hk2" path="res://Assets/Characters/Rogue_Hooded.glb" id="7_4336v"]
+[ext_resource type="Script" uid="uid://c01u8g1qk2coc" path="res://Scripts/tutorial_logic.gd" id="7_g8jbm"]
+[ext_resource type="Script" uid="uid://lnxhoywyhwob" path="res://Scripts/puzzle_door.gd" id="7_r2yb7"]
+[ext_resource type="Script" uid="uid://c3fnrul7dp2nj" path="res://Scripts/final_puzzle.gd" id="8_4336v"]
+[ext_resource type="PackedScene" uid="uid://b71vseefbin2i" path="res://Scenes/info_panel.tscn" id="8_r2yb7"]
+[ext_resource type="Script" uid="uid://def6u1btd2rv0" path="res://Scenes/info_panel.gd" id="9_r2yb7"]
+[ext_resource type="Script" path="res://Scripts/info_ui.gd" id="11_ul8d2"]
+
+[sub_resource type="GDScript" id="GDScript_k6gul"]
+script/source = "extends Node3D
+
+@export var target: Node3D
+@export var follow_speed: float = 5.0
+
+func _process(delta):
+	if target == null:
+		return
+
+	global_position = global_position.lerp(target.global_position, follow_speed * delta)
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r2yb7"]
+height = 2.1641603
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g8jbm"]
+radius = 0.87402344
+height = 2.105957
+
+[node name="Main" type="Node3D" unique_id=896130701]
+
+[node name="Room" type="CSGCombiner3D" parent="." unique_id=1470651879]
+use_collision = true
+
+[node name="Mur1" type="CSGBox3D" parent="Room" unique_id=802328444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -10)
+size = Vector3(20, 5, 0.2)
+
+[node name="Mur2" type="CSGBox3D" parent="Room" unique_id=659945304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 10)
+size = Vector3(20, 5, 0.2)
+
+[node name="Entrée" type="CSGBox3D" parent="Room" unique_id=1935548625]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, 2.5, -0.0064697266)
+size = Vector3(20.183838, 5, 0.2)
+
+[node name="PorteE" type="CSGBox3D" parent="Room/Entrée" unique_id=332639011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8626451e-09, -0.19897461, -0.037521362)
+operation = 2
+size = Vector3(3, 4.397949, 0.5)
+
+[node name="Sortie" type="CSGBox3D" parent="Room" unique_id=1085148045]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10, 2.5, 0.004944727)
+size = Vector3(20.20813, 5, 0.2)
+
+[node name="PorteS" type="CSGBox3D" parent="Room/Sortie" unique_id=448208624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011, -0.19, 0)
+operation = 2
+size = Vector3(4, 4.398, 0.5)
+
+[node name="Floor" type="CSGBox3D" parent="Room" unique_id=300647735]
+use_collision = true
+size = Vector3(20, 0.2, 20)
+
+[node name="Leviers" type="Node3D" parent="." unique_id=1795792619]
+
+[node name="lever_a" parent="Leviers" unique_id=1043419281 instance=ExtResource("5_4336v")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 6, 1.5, 9.9)
+
+[node name="lever_b" parent="Leviers" unique_id=1670693656 instance=ExtResource("5_4336v")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 3.5, 1.5, 9.9)
+lever_name = "B"
+
+[node name="LevierAFinal" parent="Leviers" unique_id=957420449 instance=ExtResource("5_4336v")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -9.9, 1.5, -4)
+
+[node name="LeverBFinal" parent="Leviers" unique_id=381367357 instance=ExtResource("5_4336v")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -9.9, 1.5, -6)
+lever_name = "B"
+
+[node name="Leds" type="Node3D" parent="." unique_id=819818403]
+
+[node name="led_a" parent="Leds" unique_id=194334152 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.5, 9.9)
+
+[node name="led_b" parent="Leds" unique_id=274859542 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 2.5, 9.9)
+
+[node name="led_inter" parent="Leds" unique_id=1953253330 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, 9.9)
+
+[node name="led_union" parent="Leds" unique_id=2054629317 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, 9.9)
+
+[node name="led_not_a" parent="Leds" unique_id=463774211 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, 9.9)
+
+[node name="led_not_b" parent="Leds" unique_id=224240156 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 9.9)
+
+[node name="ValidationLed" parent="Leds" unique_id=1584955356 instance=ExtResource("2_tegi1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 2.5, -5)
+
+[node name="TutorialLogic" type="Node3D" parent="." unique_id=435191897 node_paths=PackedStringArray("lever_a", "lever_b", "led_a", "led_b", "led_inter", "led_union", "led_not_a", "led_not_b")]
+script = ExtResource("7_g8jbm")
+lever_a = NodePath("../Leviers/lever_a")
+lever_b = NodePath("../Leviers/lever_b")
+led_a = NodePath("../Leds/led_a")
+led_b = NodePath("../Leds/led_b")
+led_inter = NodePath("../Leds/led_inter")
+led_union = NodePath("../Leds/led_union")
+led_not_a = NodePath("../Leds/led_not_a")
+led_not_b = NodePath("../Leds/led_not_b")
+
+[node name="FinalPuzzle" type="Node3D" parent="." unique_id=1455188708 node_paths=PackedStringArray("lever_a", "lever_b", "validation_led", "puzzle_door")]
+script = ExtResource("8_4336v")
+lever_a = NodePath("../Leviers/LevierAFinal")
+lever_b = NodePath("../Leviers/LeverBFinal")
+validation_led = NodePath("../Leds/ValidationLed")
+puzzle_door = NodePath("../PuzzleDoor")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1217522762]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+
+[node name="IsoCam" type="Node3D" parent="." unique_id=1715579953 node_paths=PackedStringArray("target")]
+script = SubResource("GDScript_k6gul")
+target = NodePath("../Player")
+
+[node name="Camera3D" type="Camera3D" parent="IsoCam" unique_id=883302917]
+transform = Transform3D(-0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, 0.49999997, -0.49999997, 8, 10, -8)
+projection = 1
+current = true
+size = 10.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1789503304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("6_k6gul")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1966129713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05708015, 0)
+shape = SubResource("CapsuleShape3D_r2yb7")
+
+[node name="RayCast3D" type="RayCast3D" parent="Player" unique_id=1974176810]
+enabled = false
+target_position = Vector3(0, 0, -2)
+
+[node name="Visual" type="Node3D" parent="Player" unique_id=1548195394]
+
+[node name="Rogue_Hooded" parent="Player/Visual" unique_id=1599149232 instance=ExtResource("7_4336v")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.3645952, 0)
+
+[node name="InteractionArea" type="Area3D" parent="Player" unique_id=920522456]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/InteractionArea" unique_id=580274451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.052978516, 0)
+shape = SubResource("CapsuleShape3D_g8jbm")
+
+[node name="PuzzleDoor" parent="." unique_id=786705031 instance=ExtResource("4_g8jbm")]
+transform = Transform3D(1.1464114e-14, -2.6226832e-07, 6, -6, -2.6226832e-07, 6.7762647e-22, 2.6226832e-07, -6, -2.6226832e-07, -10.527695, 2.4293978, 5.957803)
+script = ExtResource("7_r2yb7")
+
+[node name="InfoPanel" parent="." unique_id=1987274950 instance=ExtResource("8_r2yb7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 2.5, 10.120305)
+script = ExtResource("9_r2yb7")
+
+[node name="InfoUI" type="Control" parent="." unique_id=346644012]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("11_ul8d2")
+
+[node name="Panel" type="Panel" parent="InfoUI" unique_id=1551159529]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -168.0
+offset_right = 350.0
+offset_bottom = 182.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="InfoUI/Panel" unique_id=795465803]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 7.0
+offset_right = 381.0
+offset_bottom = 30.0
+text = "Logique"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextLabel" type="Label" parent="InfoUI/Panel" unique_id=1589440031]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 65.0
+offset_right = 665.0
+offset_bottom = 252.0
+text = "zekjfhbihjuzebfhjbnzkjbfvchjbzejhgkjzbnfjknjklfnkjanf"
+autowrap_mode = 2
+
+[node name="CloseLabel" type="Label" parent="InfoUI/Panel" unique_id=1121978103]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.033
+anchor_right = 0.5
+anchor_bottom = 0.033
+offset_left = 142.0
+offset_top = 311.45
+offset_right = 348.0
+offset_bottom = 334.45
+text = "Appuyer sur E pour fermer"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://v0tkbe4um2ku"]
+
+[ext_resource type="Script" uid="uid://y4e6gjc3cw2d" path="res://Scripts/leds.gd" id="1_0o1mu"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_m4ygf"]
+
+[node name="Leds" type="Node3D" unique_id=194334152]
+script = ExtResource("1_0o1mu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1993742167]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("SphereMesh_m4ygf")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=216800202]
+light_energy = 1.5
+omni_range = 2.0
