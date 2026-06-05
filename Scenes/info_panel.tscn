@@ -3,25 +3,29 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_8m15k"]
 size = Vector3(2.5, 2, 0.5)
 
+[sub_resource type="ImageTexture" id="ImageTexture_8m15k"]
+
 [sub_resource type="Gradient" id="Gradient_bn1oq"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_k7ur6"]
 gradient = SubResource("Gradient_bn1oq")
 
+[sub_resource type="ImageTexture" id="ImageTexture_bn1oq"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ciw3w"]
-albedo_color = Color(0.25833198, 0.4711942, 0.67118305, 1)
+albedo_color = Color(0.1764706, 0.32941177, 0.78039217, 1)
+albedo_texture = SubResource("ImageTexture_8m15k")
+albedo_texture_force_srgb = true
 metallic = 1.0
 metallic_texture = SubResource("GradientTexture2D_k7ur6")
 metallic_texture_channel = 2
-backlight_enabled = true
-refraction_enabled = true
+roughness = 0.45
+normal_enabled = true
+normal_texture = SubResource("ImageTexture_bn1oq")
 
 [sub_resource type="BoxMesh" id="BoxMesh_c4tww"]
 material = SubResource("StandardMaterial3D_ciw3w")
 size = Vector3(2.5, 2, 0.5)
-
-[sub_resource type="SystemFont" id="SystemFont_ajkwh"]
-font_names = PackedStringArray("Constantia")
 
 [node name="InfoPanel" type="Node3D" unique_id=1987274950]
 
@@ -33,9 +37,4 @@ shape = SubResource("BoxShape3D_8m15k")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=799813488]
 mesh = SubResource("BoxMesh_c4tww")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=89626828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.27744257)
-modulate = Color(0, 0, 0, 1)
-text = "Aide : Logique"
-font = SubResource("SystemFont_ajkwh")
-font_size = 42
+[node name="Label3D" type="Label3D" parent="." unique_id=1105793876]

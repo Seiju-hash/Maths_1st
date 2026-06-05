@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://n24q43yo5exr"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_nji65"]
+
+[node name="Panneaux" type="MeshInstance3D" unique_id=1873507941]
+mesh = SubResource("PlaneMesh_nji65")
